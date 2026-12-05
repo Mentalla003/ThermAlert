@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guide - Therm'Alert</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* En-tête du guide */
+    .guide-entete {
+      margin-bottom: 16px;
+    }
+
+    .guide-entete h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .guide-sous-titre {
+      font-size: 0.85rem;
+      color: #35545c;
+    }
+
+    /* Sélection chaud / froid */
+    .choix-temperature {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .bouton-temperature {
+      flex: 1;
+      border: none;
+      border-radius: 30px;
+      padding: 11px;
+      background: white;
+      color: #12343c;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .bouton-temperature.actif {
+      background: var(--teal);
+      color: white;
+    }
+
+    .bouton-temperature:focus-visible {
+      outline: 3px solid #f2b705;
+      outline-offset: 2px;
+    }
+
+    /* Cartes du guide */
+    .guide-contenu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-carte {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: white;
+      border-radius: 22px;
+      padding: 11px 12px;
+      min-height: 76px;
+    }
+
+    .guide-icone {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .guide-infos {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .guide-titre {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #111;
+    }
+
+    .guide-texte {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #263d43;
+    }
+
+    .guide-mention {
+      text-align: center;
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: #4a6870;
+      margin: 20px 10px 12px;
+    }
+
+    @media (max-width: 350px) {
+      .guide-carte {
+        gap: 8px;
+        padding: 10px 8px;
+      }
+
+      .guide-icone {
+        width: 40px;
+        font-size: 1.7rem;
+      }
+
+      .guide-texte {
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <main class="vues">
+
+    <!-- En-tête -->
+    <header class="guide-entete">
+      <h1>Guide</h1>
+      <p class="guide-sous-titre">Comprendre et réagir</p>
+    </header>
+
+    <!-- Choix de la température -->
+    <div class="choix-temperature" aria-label="Choisir le type de température">
+      <button
+        type="button"
+        class="bouton-temperature"
+        id="bouton-chaud"
+        aria-pressed="false"
+        onclick="afficherGuide('chaud')">
+        Chaud
+      </button>
+
+      <button
+        type="button"
+        class="bouton-temperature actif"
+        id="bouton-froid"
+        aria-pressed="true"
+        onclick="afficherGuide('froid')">
+        Froid
+      </button>
+    </div>
+
+    <!-- Conseils -->
+    <section class="guide-contenu" id="guide-contenu" aria-live="polite">
+
+      <article class="guide-carte">
+        <img src="images/manteau.png" alt="Prévenir froid">
+        <div class="guide-infos">
+          <h2 class="guide-titre">Prévenir</h2>
+          <p class="guide-texte">
+            Couches, coupe-vent, bonnet, gants. Pas d'alcool.
+          </p>
+        </div>
+      </article>
+
+      <article class="guide-carte">
+        <div class="guide-icone" aria-hidden="true">🥶</div>
+        <div class="guide-infos">
+          <h2 class="guide-titre">Symptôme</h2>
+          <p class="guide-texte">
+            Frissons, fatigue, peau froide. Puis confusion, désorientation.
+          </p>
+        </div>
+      </article>
+
+      <article class="guide-carte">
+        <div class="guide-icone" aria-hidden="true">🚨</div>
+        <div class="guide-infos">
+          <h2 class="guide-titre">En urgence</h2>
+          <p class="guide-texte">
+            Appelez le 15 ou 112. Mettez la personne à l'abri et couvrez-la.
+          </p>
+        </div>
+      </article>
+
+      <article class="guide-carte">
+        <img src="images/consequence.png" alt="Prévenir froid">
+        <div class="guide-infos">
+          <h2 class="guide-titre">Conséquences</h2>
+          <p class="guide-texte">
+            Engelures, gelures, hypothermie en dessous de 35°C.
+          </p>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="guide-mention">
+      Information uniquement. Ne remplace pas un avis médical.
+    </p>
+
+  </main>
+
+  <!-- Navigation -->
+  <nav class="onglets" aria-label="Navigation principale">
+
+    <a href="index.html#accueil" class="onglet">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>
+      </svg>
+      Accueil
+    </a>
+
+    <a href="index.html#profil" class="onglet">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+      </svg>
+      Profil
+    </a>
+
+    <a href="guide.html" class="onglet" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>
+      </svg>
+      Guide
+    </a>
+
+  </nav>
+
+</div>
+
+<script>
+  const conseils = {
+    froid: [
+      {
+        image: "images/manteau.png",
+        titre: "Prévenir",
+        texte: "Couches, coupe-vent, bonnet, gants. Pas d'alcool."
+      },
+      {
+        icone: "🥶",
+        titre: "Symptôme",
+        texte: "Frissons, fatigue, peau froide. Puis confusion, désorientation."
+      },
+      {
+        icone: "🚨",
+        titre: "En urgence",
+        texte: "Appelez le 15 ou 112. Mettez la personne à l'abri et couvrez-la."
+      },
+      {
+        image: "images/consequence.png",
+        titre: "Conséquences",
+        texte: "Engelures, gelures, hypothermie en dessous de 35°C."
+      }
+    ],
+
+    chaud: [
+      {
+        icone: "💧",
+        titre: "Prévenir",
+        texte: "Boire régulièrement, éviter l'effort de 12h à 18h, rester au frais."
+      },
+      {
+        icone: "🥵",
+        titre: "Symptôme",
+        texte: "Maux de tête, nausées, vertiges, crampes, grande fatigue."
+      },
+      {
+        icone: "🚨",
+        titre: "En urgence",
+        texte: "Confusion ou convulsions : coup de chaleur. Appelez le 15 ou 112."
+      },
+      {
+        image: "images/consequence.png",
+        titre: "Conséquences",
+        texte: "Déshydratation, hyponatrémie, coup de chaleur (plus de 40°C)."
+      }
+    ]
+  };
+
+  function afficherGuide(temperature) {
+
+    const contenu = document.getElementById("guide-contenu");
+    const boutonChaud = document.getElementById("bouton-chaud");
+    const boutonFroid = document.getElementById("bouton-froid");
+
+    boutonChaud.classList.toggle("actif", temperature === "chaud");
+    boutonFroid.classList.toggle("actif", temperature === "froid");
+
+    boutonChaud.setAttribute("aria-pressed", temperature === "chaud");
+    boutonFroid.setAttribute("aria-pressed", temperature === "froid");
+
+    contenu.innerHTML = conseils[temperature].map(conseil => `
+      <article class="guide-carte">
+        ${conseil.image? `<img src="${conseil.image}" alt="${conseil.titre}">`: `<div class="guide-icone" aria-hidden="true">${conseil.icone || ""}</div>`}
+        <div class="guide-infos">
+          <h2 class="guide-titre">${conseil.titre}</h2>
+          <p class="guide-texte">${conseil.texte}</p>
+        </div>
+      </article>
+    `).join("");
+  }
+</script>
+
+</body>
+</html>

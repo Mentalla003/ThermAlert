@@ -62,3 +62,6 @@ h1 { font-size: 1.6rem; margin-bottom: 4px; }
 .onglet svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .onglet[aria-current="page"] { background: var(--blanc); color: var(--teal); }
 .onglet:focus-visible, .lien:focus-visible { outline: 3px solid #f2b705; outline-offset: -3px; }
+
+.guide-icone img { width: 48px; height: 48px; object-fit: contain; display: block;
+}
